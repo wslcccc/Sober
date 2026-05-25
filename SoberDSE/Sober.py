@@ -162,24 +162,6 @@ class PPOAgent(nn.Module):
             log_prob = dist.log_prob(action)
         return action.item(), log_prob.item(), state_value.item()
 
-    def evaluate_actions(self, states, priors, actions):
-        from torch_geometric.data import Batch
-        batch = Batch.from_data_list(states)
-        priors_batch = torch.cat(priors, dim=0)
-        with torch.no_grad():
-            graph_emb = self.gnn_encoder(batch)
-        actor_input = torch.cat([graph_emb, priors_batch], dim=-1)
-        action_logits = self.actor(actor_input)
-        state_values = self.critic(graph_emb).squeeze(-1)
-
-        dist = torch.distributions.Categorical(logits=action_logits)
-        actions = torch.tensor(actions, device=action_logits.device)
-        log_probs = dist.log_prob(actions)
-
-        dist_entropy = dist.entropy().mean()
-
-        return log_probs, state_values, dist_entropy
-
 class CollaborativeEnvironment:
 
     def __init__(self, benchmark_data, recommender, ppo_agent, performance_matrix, mode):
