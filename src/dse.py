@@ -236,9 +236,9 @@ class GNNModel():
                                 curr_result.res_util[target_name] = out_value
                         else:
                             raise NotImplementedError()
-                    quality = self.perf_as_quality(curr_result)
-                    curr_result.area = self.quantify_util(curr_result)
-                    curr_result.quality = quality
+                    perf = 1 / self.perf_as_quality(curr_result)
+                    area = 1 / self.quantify_util(curr_result)
+                    curr_result.quality = (area + perf) / 2
                     results.append(curr_result)
             elif mode == 'class':
                 _, pred = torch.max(out_dict['perf'], 1)
