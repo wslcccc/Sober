@@ -236,9 +236,9 @@ class GNNModel():
                                 curr_result.res_util[target_name] = out_value
                         else:
                             raise NotImplementedError()
-                    curr_result.perf = self.perf_as_quality(curr_result)
-                    curr_result.area = self.quantify_util(curr_result)
-                    curr_result.quality = (curr_result.area + curr_result.perf) / 2
+                    curr_result.perf = 1 / self.perf_as_quality(curr_result) # Higher is better.
+                    curr_result.area = 1 / self.quantify_util(curr_result) # Higher is better.
+                    curr_result.quality = (curr_result.area + curr_result.perf) / 2 # Higher is better.
                     results.append(curr_result)
             elif mode == 'class':
                 _, pred = torch.max(out_dict['perf'], 1)
@@ -748,7 +748,7 @@ class NSGAIIExplorer(Explorer):
             attrs = vars(self.best_result)
             self.log.info('Best Results Found:')
             i = 1
-            with open(join('/home/test/xulei/sober/Best_result/NSGA-II/test', f'{kernel_name}.pickle'), 'wb') as handle:
+            with open(join('***', f'{kernel_name}.pickle'), 'wb') as handle:
                 pickle.dump(self.best_results_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
                 handle.flush()
             for _, result in sorted(self.best_results_dict.items()):
@@ -841,7 +841,7 @@ class SAExplorer(Explorer):
             attrs = vars(self.best_result)
             self.log.info('Best Results Found:')
             i = 1
-            with open(join('/home/test/xulei/sober/Best_result/SA/test', f'{kernel_name}.pickle'), 'wb') as handle:
+            with open(join('***', f'{kernel_name}.pickle'), 'wb') as handle:
                 pickle.dump(self.best_results_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
                 handle.flush()
             for _, result in sorted(self.best_results_dict.items()):
@@ -948,7 +948,7 @@ class ACOExplorer(Explorer):
             attrs = vars(self.best_result)
             self.log.info('Best Results Found:')
             i = 1
-            with open(join('/home/test/xulei/sober/Best_result/ACO/test', f'{kernel_name}.pickle'), 'wb') as handle:
+            with open(join('***', f'{kernel_name}.pickle'), 'wb') as handle:
                 pickle.dump(self.best_results_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
                 handle.flush()
             for _, result in sorted(self.best_results_dict.items()):
@@ -1061,7 +1061,7 @@ class ExhaustiveExplorer(Explorer):
             attrs = vars(self.best_result)
             self.log.info('Best Results Found:')
             i = 1
-            with open(join('/home/test/xulei/sober/Best_result/ref', f'{kernel_name}.pickle'), 'wb') as handle:
+            with open(join('***', f'{kernel_name}.pickle'), 'wb') as handle:
                 pickle.dump(self.best_results_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
                 handle.flush()
             for _, result in sorted(self.best_results_dict.items()):
@@ -1522,7 +1522,7 @@ class ACExplorer(Explorer):
         self.log.info('Best Results Found:')
         i = 1
 
-        with open(join('/home/test/xulei/sober/Best_result/AC/test',
+        with open(join('***',
                        f'{self.kernel_name}.pickle'), 'wb') as handle:
             pickle.dump(self.best_results_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
             handle.flush()
@@ -1985,7 +1985,7 @@ class PGExplorer(Explorer):
         self.log.info('Best Results Found:')
         i = 1
 
-        with open(join('/home/test/xulei/sober/Best_result/PG/test',
+        with open(join('***',
                        f'{self.kernel_name}.pickle'), 'wb') as handle:
             pickle.dump(self.best_results_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
             handle.flush()
@@ -2312,12 +2312,12 @@ class LatticeExplorer(Explorer):
 
     def _save_results(self):
         import os
-        os.makedirs('/home/test/xulei/sober/Best_result/Lattice/test', exist_ok=True)
+        os.makedirs('***', exist_ok=True)
 
         self.log.info('Best Results Found:')
         i = 1
 
-        with open(join('/home/test/xulei/sober/Best_result/Lattice/test',
+        with open(join('***',
                        f'{self.kernel_name}.pickle'), 'wb') as handle:
             pickle.dump(self.best_results_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
             handle.flush()
@@ -2464,7 +2464,7 @@ class HGBOExplorer(Explorer):
             attrs = vars(self.best_result)
             self.log.info('Best Results Found:')
             i = 1
-            with open(join('/home/test/xulei/sober/Best_result/HGBO-DSE/test', f'{kernel_name}.pickle'), 'wb') as handle:
+            with open(join('***', f'{kernel_name}.pickle'), 'wb') as handle:
                 pickle.dump(self.best_results_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
                 handle.flush()
             for _, result in sorted(self.best_results_dict.items()):
@@ -2673,7 +2673,7 @@ class QLMOEAExplorer(Explorer):
         start_time = time.time()
         if self.run_dse:
             self.run()
-            with open(join('/home/test/xulei/sober/Best_result/QL-MOEA/test', f'{kernel_name}.pickle'), 'wb') as handle:
+            with open(join('***', f'{kernel_name}.pickle'), 'wb') as handle:
                 pickle.dump(self.best_results_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
                 handle.flush()
             i = 1
@@ -2827,7 +2827,7 @@ class QLMOEAExplorer(Explorer):
         return new_adrs < old_adrs
 
     def get_reference_pareto_front(self) -> list:
-        path = join(f'/home/test/xulei/sober/Best_result/ref/{self.kernel_name}.pickle')
+        path = join(f'***/{self.kernel_name}.pickle')
         data_list = []
         with open(path, 'rb') as f:
             data = pickle.load(f)
@@ -2929,7 +2929,7 @@ class MOEDAExplorer(Explorer):
 
         if self.run_dse:
             self.run()
-            with open(join('/home/test/xulei/sober/Best_result/MOEDA/test', f'{kernel_name}.pickle'), 'wb') as handle:
+            with open(join('***', f'{kernel_name}.pickle'), 'wb') as handle:
                 pickle.dump(self.best_results_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
                 handle.flush()
             i = 1
@@ -3166,7 +3166,7 @@ class PSOExplorer(Explorer):
             attrs = vars(self.best_result)
             self.log.info('Best Results Found:')
             i = 1
-            with open(join('/home/test/xulei/sober/Best_result/PSO/test', f'{kernel_name}.pickle'), 'wb') as handle:
+            with open(join('***', f'{kernel_name}.pickle'), 'wb') as handle:
                 pickle.dump(self.best_results_dict, handle, protocol=pickle.HIGHEST_PROTOCOL)
                 handle.flush()
             for _, result in sorted(self.best_results_dict.items()):
