@@ -35,6 +35,8 @@ we propose SoberDSE, an automated framework featuring:
   |--save_models_and_data       # save model weights and generate the files required for CDFGs
   |--src                             # the source codes for defining and training the model
   |   +--config.py
+  |   +--dse.py                      # experimental version
+  |   +--dse_dominate.py             # the version of the dominance relationship among algorithms used in the experiment
   |   +--config_ds.py
   |   +--main.py
   |   +--model.py
