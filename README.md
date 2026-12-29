@@ -36,7 +36,7 @@ we propose SoberDSE, an automated framework featuring:
   |--src                             # the source codes for defining and training the model
   |   +--config.py
   |   +--dse.py                      # experimental version
-  |   +--dse_dominate.py             # the version of the dominance relationship among algorithms used in the experiment
+  |   +--dse_dominate.py             # the version of selecting configurations based on dominance relationships
   |   +--config_ds.py
   |   +--main.py
   |   +--model.py
